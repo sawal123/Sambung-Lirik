@@ -24,7 +24,7 @@ import { GameStage } from './components/GameStage';
 type AppTab = 'editor' | 'settings' | 'stage';
 
 export const App: React.FC = () => {
-  const [activeTab, setActiveTab] = useState<AppTab>('editor');
+  const [activeTab, setActiveTab] = useState<AppTab>('stage');
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState<string | null>(null);
   const [songs, setSongs] = useState<StoredSongRecord[]>([]);
