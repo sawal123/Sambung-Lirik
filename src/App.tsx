@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Sliders, Tv, Users, Disc3, Loader2 } from 'lucide-react';
+import { Sliders, Tv, Users, Disc3, Loader2, AlertCircle } from 'lucide-react';
 import {
   DEFAULT_SETTINGS,
   DEFAULT_TEAMS,
@@ -26,6 +26,7 @@ type AppTab = 'editor' | 'settings' | 'stage';
 export const App: React.FC = () => {
   const [activeTab, setActiveTab] = useState<AppTab>('editor');
   const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState<string | null>(null);
   const [songs, setSongs] = useState<StoredSongRecord[]>([]);
   const [selectedSongId, setSelectedSongId] = useState<string | null>(null);
   const [teams, setTeams] = useState<Team[]>(DEFAULT_TEAMS);
@@ -44,7 +45,12 @@ export const App: React.FC = () => {
         setSettings(loadedSettings);
       })
       .catch((err) => {
-        console.error('Gagal memuat data lokal:', err);
+        console.error('Gagal memuat data dari Supabase:', err);
+        if (active) {
+          setLoadError(
+            err instanceof Error ? err.message : 'Terjadi kesalahan saat memuat data.'
+          );
+        }
       })
       .finally(() => {
         if (active) setLoading(false);
@@ -113,6 +119,27 @@ export const App: React.FC = () => {
     setTeams(data.teams);
     setSettings(data.settings);
   };
+
+  if (loadError) {
+    return (
+      <div className="flex min-h-screen flex-col items-center justify-center gap-3 bg-[#080a12] px-6 text-center">
+        <AlertCircle className="h-9 w-9 text-rose-400" />
+        <h1 className="text-lg font-bold text-white">Gagal Memuat Data dari Supabase</h1>
+        <p className="max-w-lg text-sm text-slate-400">{loadError}</p>
+        <p className="max-w-lg text-xs text-slate-500">
+          Pastikan SQL di <code>supabase/schema.sql</code> sudah dijalankan di Supabase SQL Editor
+          dan koneksi internet aktif.
+        </p>
+        <button
+          type="button"
+          onClick={() => window.location.reload()}
+          className="mt-2 rounded-xl bg-amber-400 px-4 py-2 text-sm font-bold text-slate-950 hover:bg-amber-300 cursor-pointer"
+        >
+          Coba Lagi
+        </button>
+      </div>
+    );
+  }
 
   if (loading) {
     return (

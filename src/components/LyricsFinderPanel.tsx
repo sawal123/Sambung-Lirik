@@ -604,7 +604,7 @@ export const LyricsFinderPanel: React.FC<LyricsFinderPanelProps> = ({
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <label className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-slate-300">
                   <KeyRound className="h-3.5 w-3.5 text-amber-400" />
-                  Gemini API Key (tersimpan lokal di browser ini)
+                  Gemini API Key (tersimpan di Supabase)
                 </label>
                 <a
                   href="https://aistudio.google.com/apikey"
@@ -753,9 +753,10 @@ export const LyricsFinderPanel: React.FC<LyricsFinderPanelProps> = ({
           </form>
 
           <p className="text-[11px] text-slate-400">
-            Menggunakan database lirik gratis <strong>LRCLIB</strong> (butuh internet saat mencari;
-            setelah tersimpan, Mode Panggung tetap 100% offline). Jika tersedia timestamp, lirik
-            otomatis terpotong tepat mengikuti garis <strong>MULAI / CUT! / AKHIR</strong>.
+            Menggunakan database lirik gratis <strong>LRCLIB</strong> (butuh internet saat mencari).
+            Lagu, lirik, dan pengaturan tersimpan di <strong>Supabase</strong> sehingga bisa diakses
+            dari perangkat lain. Jika tersedia timestamp, lirik otomatis terpotong tepat mengikuti
+            garis <strong>MULAI / CUT! / AKHIR</strong>.
           </p>
 
           {/* Search Results List */}

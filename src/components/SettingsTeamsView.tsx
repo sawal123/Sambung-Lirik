@@ -443,7 +443,7 @@ export const SettingsTeamsView: React.FC<SettingsTeamsViewProps> = ({
                   onChange={(e) =>
                     onUpdateSettings({ ...settings, geminiApiKey: e.target.value })
                   }
-                  placeholder="AIzaSy... (opsional, hanya tersimpan di browser ini)"
+                  placeholder="AIzaSy... (opsional, tersimpan di Supabase)"
                   className="mt-2 w-full rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 font-mono text-xs text-white placeholder-slate-500 focus:border-amber-400 focus:outline-none"
                 />
               </div>
@@ -461,8 +461,8 @@ export const SettingsTeamsView: React.FC<SettingsTeamsViewProps> = ({
             </h2>
             <p className="mt-1 text-xs text-slate-400">
               Semua lagu ({songs.length} file, ~{totalAudioMB.toFixed(1)} MB), titik cut, lirik,
-              tim, dan pengaturan tersimpan otomatis di browser ini (IndexedDB). Gunakan Export
-              jika ingin memindahkan soal ke laptop panggung lain.
+              tim, dan pengaturan tersimpan otomatis di Supabase (PostgreSQL + Storage). Gunakan
+              Export untuk membuat cadangan file JSON.
             </p>
           </div>
 
